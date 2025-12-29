@@ -7,7 +7,7 @@ from cards_data import POPULAR_CARDS, CATEGORIES, VENDORS
 # Page configuration
 st.set_page_config(page_title="Credit Card Reward Maximizer", layout="wide")
 
-# Custom CSS to reduce spacing
+# Custom CSS to reduce spacing and increase sidebar width
 st.markdown("""
 <style>
     [data-testid="stVerticalBlock"] > [style*="flex-direction: column"] > [data-testid="stVerticalBlock"] {
@@ -18,6 +18,14 @@ st.markdown("""
     }
     [data-testid="stHorizontalBlock"] {
         gap: 0.5rem;
+    }
+    /* Increase sidebar width */
+    [data-testid="stSidebar"] {
+        width: 400px !important;
+        min-width: 400px !important;
+    }
+    [data-testid="stSidebar"] > div {
+        width: 400px !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -36,36 +44,27 @@ with st.sidebar:
         options=POPULAR_CARDS,
         placeholder="Type to search or add custom cards...",
         help="Type to search existing cards or type a new name",
-        label_visibility="collapsed"
+        label_visibility="collapsed",
+        default=[]
     )
     
     # Category selection
     st.markdown("**📂 Spending Category**")
-    category_preset = st.selectbox(
-        "Quick select",
-        ["Custom..."] + CATEGORIES,
+    category = st.selectbox(
+        "Select category",
+        CATEGORIES,
         label_visibility="collapsed",
         key="category_select"
     )
     
-    if category_preset == "Custom...":
-        category = st.text_input("Enter category", placeholder="e.g., Online Shopping", label_visibility="collapsed")
-    else:
-        category = category_preset
-    
     # Vendor selection
     st.markdown("**🏪 Vendor (Optional)**")
-    vendor_preset = st.selectbox(
-        "Quick select",
+    vendor = st.selectbox(
+        "Select vendor",
         ["None"] + VENDORS,
         label_visibility="collapsed",
         key="vendor_select"
     )
-    
-    if vendor_preset == "None":
-        vendor = "None"
-    else:
-        vendor = vendor_preset
     
     # Amount input
     st.markdown("**💰 Purchase Amount**")
